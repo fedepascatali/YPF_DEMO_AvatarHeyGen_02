@@ -6,6 +6,8 @@ import {
   StartAvatarRequest,
   STTProvider,
   ElevenLabsModel,
+  TaskType,
+  TaskMode,
 } from "@heygen/streaming-avatar";
 import { useEffect, useRef, useState } from "react";
 import { useMemoizedFn, useUnmount } from "ahooks";
@@ -16,9 +18,11 @@ import { AvatarVideo } from "./AvatarSession/AvatarVideo";
 import { useStreamingAvatarSession } from "./logic/useStreamingAvatarSession";
 import { AvatarControls } from "./AvatarSession/AvatarControls";
 import { useVoiceChat } from "./logic/useVoiceChat";
+import { useRAGVoiceChat } from "./logic/useRAGVoiceChat";
 import { StreamingAvatarProvider, StreamingAvatarSessionState } from "./logic";
 import { LoadingIcon } from "./Icons";
 import { MessageHistory } from "./AvatarSession/MessageHistory";
+import { SampleQuestions } from "./AvatarSession/SampleQuestions";
 
 import { AVATARS } from "@/app/lib/constants";
 
@@ -42,8 +46,10 @@ function InteractiveAvatar() {
   const { initAvatar, startAvatar, stopAvatar, sessionState, stream } =
     useStreamingAvatarSession();
   const { startVoiceChat } = useVoiceChat();
+  const { startRAGVoiceChat } = useRAGVoiceChat();
 
   const [config, setConfig] = useState<StartAvatarRequest>(DEFAULT_CONFIG);
+  const [useRAGForVoice, setUseRAGForVoice] = useState(false);
 
   const mediaStream = useRef<HTMLVideoElement>(null);
 
@@ -63,7 +69,7 @@ function InteractiveAvatar() {
     }
   }
 
-  const startSessionV2 = useMemoizedFn(async (isVoiceChat: boolean) => {
+  const startSessionV2 = useMemoizedFn(async (chatMode: 'voice' | 'voiceRAG' | 'text') => {
     try {
       const newToken = await fetchAccessToken();
       const avatar = initAvatar(newToken);
@@ -99,10 +105,37 @@ function InteractiveAvatar() {
         console.log(">>>>> Avatar end message:", event);
       });
 
-      await startAvatar(config);
+      // For RAG mode, ensure no knowledge base is configured to prevent automatic responses
+      // Also set the language model to none if possible
+      const avatarConfig = chatMode === 'voiceRAG' 
+        ? { 
+            ...config, 
+            knowledgeId: undefined, 
+            knowledgeBase: undefined,
+            // Disable any default AI behavior
+            disableIdleTimeout: true,
+          }
+        : config;
+      
+      await startAvatar(avatarConfig);
 
-      if (isVoiceChat) {
+      // Send welcome message if using RAG
+      if (chatMode === 'voiceRAG' || useRAGForVoice) {
+        setTimeout(async () => {
+          if (avatar) {
+            await avatar.speak({
+              text: "Hello! I'm the TechCorp virtual assistant. I can help you with information about our company, products, team, and more. Feel free to ask me anything!",
+              taskType: TaskType.TALK,
+              taskMode: TaskMode.ASYNC,
+            });
+          }
+        }, 2000);
+      }
+
+      if (chatMode === 'voice') {
         await startVoiceChat();
+      } else if (chatMode === 'voiceRAG') {
+        await startRAGVoiceChat();
       }
     } catch (error) {
       console.error("Error starting avatar session:", error);
@@ -134,15 +167,29 @@ function InteractiveAvatar() {
         </div>
         <div className="flex flex-col gap-3 items-center justify-center p-4 border-t border-zinc-700 w-full">
           {sessionState === StreamingAvatarSessionState.CONNECTED ? (
-            <AvatarControls />
+            <AvatarControls isRAGVoiceMode={useRAGForVoice} />
           ) : sessionState === StreamingAvatarSessionState.INACTIVE ? (
-            <div className="flex flex-row gap-4">
-              <Button onClick={() => startSessionV2(true)}>
-                Start Voice Chat
-              </Button>
-              <Button onClick={() => startSessionV2(false)}>
-                Start Text Chat
-              </Button>
+            <div className="flex flex-col gap-4 items-center">
+              <div className="flex items-center gap-2 mb-2">
+                <input
+                  type="checkbox"
+                  id="ragVoice"
+                  checked={useRAGForVoice}
+                  onChange={(e) => setUseRAGForVoice(e.target.checked)}
+                  className="w-4 h-4"
+                />
+                <label htmlFor="ragVoice" className="text-sm text-zinc-300">
+                  Use RAG for Voice Chat
+                </label>
+              </div>
+              <div className="flex flex-row gap-4">
+                <Button onClick={() => startSessionV2(useRAGForVoice ? 'voiceRAG' : 'voice')}>
+                  Start Voice Chat {useRAGForVoice ? '(RAG)' : ''}
+                </Button>
+                <Button onClick={() => startSessionV2('text')}>
+                  Start Text Chat
+                </Button>
+              </div>
             </div>
           ) : (
             <LoadingIcon />
@@ -150,7 +197,10 @@ function InteractiveAvatar() {
         </div>
       </div>
       {sessionState === StreamingAvatarSessionState.CONNECTED && (
-        <MessageHistory />
+        <>
+          <MessageHistory />
+          <SampleQuestions />
+        </>
       )}
     </div>
   );

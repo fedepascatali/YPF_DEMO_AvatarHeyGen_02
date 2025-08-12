@@ -1,0 +1,75 @@
+{
+  "company": "TechCorp Industries",
+  "documents": [
+    {
+      "id": "doc_001",
+      "category": "Company Overview",
+      "title": "About TechCorp Industries",
+      "content": "TechCorp Industries is a leading technology company founded in 2015 by Sarah Johnson and Michael Chen. We specialize in artificial intelligence, cloud computing, and enterprise software solutions. Our headquarters is located in San Francisco, California, with additional offices in New York, London, Tokyo, and Singapore. We currently employ over 5,000 people worldwide and serve more than 10,000 enterprise customers.",
+      "keywords": ["company", "about", "overview", "founded", "headquarters", "employees", "offices"]
+    },
+    {
+      "id": "doc_002",
+      "category": "Products",
+      "title": "CloudSync Pro",
+      "content": "CloudSync Pro is our flagship cloud synchronization platform that enables seamless data management across multiple cloud providers. It features real-time synchronization, end-to-end encryption, automatic backup, and supports AWS, Azure, Google Cloud, and over 20 other cloud platforms. CloudSync Pro is used by 3,000+ enterprises and processes over 10 petabytes of data daily. Pricing starts at $99 per month for small teams and scales up to enterprise licenses starting at $10,000 per month.",
+      "keywords": ["cloudsync", "product", "cloud", "synchronization", "backup", "pricing", "data management"]
+    },
+    {
+      "id": "doc_003",
+      "category": "Products",
+      "title": "AI Assistant Platform",
+      "content": "Our AI Assistant Platform enables businesses to create custom AI agents for customer service, sales, and internal operations. The platform uses advanced natural language processing and can be trained on company-specific data. It supports 40+ languages, integrates with popular CRM systems like Salesforce and HubSpot, and handles over 1 million conversations daily across all our customers. The platform reduced customer service costs by an average of 60% for our clients.",
+      "keywords": ["ai", "assistant", "platform", "customer service", "nlp", "languages", "integration", "cost reduction"]
+    },
+    {
+      "id": "doc_004",
+      "category": "Products",
+      "title": "SecureVault Enterprise",
+      "content": "SecureVault Enterprise is our zero-trust security solution designed for large organizations. It provides identity management, multi-factor authentication, encrypted file storage, and compliance reporting for GDPR, HIPAA, and SOC 2. SecureVault protects over 50 million user accounts and has prevented 100,000+ security incidents in the past year. It's certified by major security standards and is used by 40% of Fortune 500 companies.",
+      "keywords": ["security", "securevault", "zero-trust", "encryption", "compliance", "identity", "authentication", "gdpr", "hipaa"]
+    },
+    {
+      "id": "doc_005",
+      "category": "Team",
+      "title": "Leadership Team",
+      "content": "CEO Sarah Johnson has 20 years of experience in tech, previously serving as VP at Google. CTO Michael Chen holds a PhD from MIT and has 15 patents in distributed systems. CFO Jennifer Martinez was previously CFO at DataCorp and has led 3 successful IPOs. VP of Sales Robert Kim grew revenue from $10M to $500M at his previous company. VP of Engineering Lisa Wang manages our 500+ engineering team and pioneered our microservices architecture.",
+      "keywords": ["leadership", "team", "ceo", "cto", "cfo", "executives", "management", "sarah johnson", "michael chen"]
+    },
+    {
+      "id": "doc_006",
+      "category": "Customer Success",
+      "title": "Case Study: Global Bank Implementation",
+      "content": "Global Bank deployed our SecureVault Enterprise solution across 100,000 employees in 50 countries. The implementation took 6 months and resulted in a 75% reduction in security incidents, $5 million annual cost savings, and 99.99% uptime. The bank particularly valued our 24/7 support team and dedicated account management. They've since expanded to use our CloudSync Pro and AI Assistant Platform.",
+      "keywords": ["case study", "global bank", "customer", "implementation", "roi", "cost savings", "security", "success story"]
+    },
+    {
+      "id": "doc_007",
+      "category": "Support",
+      "title": "Customer Support Services",
+      "content": "We offer 24/7 customer support through phone, email, and live chat. Enterprise customers get dedicated account managers and guaranteed 1-hour response times for critical issues. Our support team speaks 15 languages and maintains a 95% customer satisfaction rating. We also provide extensive documentation, video tutorials, weekly webinars, and an active community forum with over 50,000 members.",
+      "keywords": ["support", "customer service", "help", "contact", "24/7", "account manager", "documentation", "tutorials"]
+    },
+    {
+      "id": "doc_008",
+      "category": "Company Culture",
+      "title": "Working at TechCorp",
+      "content": "TechCorp is committed to creating an inclusive, innovative workplace. We offer competitive salaries, comprehensive health benefits, unlimited PTO, and annual learning budgets of $5,000 per employee. Our offices feature on-site gyms, cafeterias with free meals, and relaxation spaces. We're proud of our 4.8/5 Glassdoor rating and have been named 'Best Place to Work' by TechMagazine for 3 consecutive years. We support remote work with flexible arrangements for 80% of positions.",
+      "keywords": ["culture", "benefits", "workplace", "careers", "remote work", "glassdoor", "employees", "perks", "hiring"]
+    },
+    {
+      "id": "doc_009",
+      "category": "Financial",
+      "title": "2024 Financial Performance",
+      "content": "TechCorp achieved record revenue of $2.5 billion in 2024, representing 45% year-over-year growth. CloudSync Pro contributed $1 billion, AI Assistant Platform $800 million, and SecureVault Enterprise $700 million. We maintained a 25% profit margin and invested $400 million in R&D. Our customer retention rate is 95%, and net promoter score is 72. We're on track to reach $4 billion revenue by 2025.",
+      "keywords": ["financial", "revenue", "growth", "profit", "performance", "2024", "earnings", "metrics"]
+    },
+    {
+      "id": "doc_010",
+      "category": "Innovation",
+      "title": "Research and Development",
+      "content": "Our R&D team of 800 researchers focuses on quantum computing, advanced AI, edge computing, and blockchain technology. We've published 200+ research papers and hold 150 patents. Current projects include a quantum-resistant encryption system launching in Q2 2025, an AI model that reduces training time by 90%, and a blockchain-based identity verification system. We partner with Stanford, MIT, and Oxford University on various research initiatives.",
+      "keywords": ["r&d", "research", "innovation", "patents", "quantum", "blockchain", "ai research", "partnerships", "technology"]
+    }
+  ]
+}

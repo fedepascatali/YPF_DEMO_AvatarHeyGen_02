@@ -124,6 +124,13 @@ const useStreamingAvatarVoiceChatState = () => {
 const useStreamingAvatarMessageState = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const currentSenderRef = useRef<MessageSender | null>(null);
+  const messageCounterRef = useRef(0);
+
+  // Generate unique message ID
+  const generateMessageId = () => {
+    messageCounterRef.current += 1;
+    return `msg_${Date.now()}_${messageCounterRef.current}_${Math.random().toString(36).substr(2, 9)}`;
+  };
 
   const handleUserTalkingMessage = ({
     detail,
@@ -143,7 +150,7 @@ const useStreamingAvatarMessageState = () => {
       setMessages((prev) => [
         ...prev,
         {
-          id: Date.now().toString(),
+          id: generateMessageId(),
           sender: MessageSender.CLIENT,
           content: detail.message,
         },
@@ -169,7 +176,7 @@ const useStreamingAvatarMessageState = () => {
       setMessages((prev) => [
         ...prev,
         {
-          id: Date.now().toString(),
+          id: generateMessageId(),
           sender: MessageSender.AVATAR,
           content: detail.message,
         },
